@@ -1,0 +1,61 @@
+<article 
+  class="bg-surface rounded-xl shadow-[0_20px_40px_-15px_rgba(43,0,2,0.04)] overflow-hidden group border border-surface-container-high transition-all duration-300 hover:-translate-y-2 cursor-pointer flex flex-col h-full"
+  [class.opacity-60]="!product.available"
+  (click)="onCardClick()">
+  
+  <!-- Image Wrapper -->
+  <div class="relative h-[280px] overflow-hidden bg-surface-container-low shrink-0">
+    <img 
+      [src]="product.image" 
+      [alt]="product.name" 
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      [class.grayscale]="!product.available"/>
+    
+    <!-- Tags/Badges overlay -->
+    <div class="absolute top-6 left-6 flex flex-wrap gap-2">
+      <span class="bg-primary text-white font-label-caps text-[9px] px-3 py-1 rounded-full shadow-md uppercase tracking-wider">
+        {{ product.category }}
+      </span>
+      <span 
+        *ngFor="let tag of product.tags" 
+        class="bg-secondary text-white font-label-caps text-[9px] px-3 py-1 rounded-full shadow-lg uppercase tracking-wider">
+        {{ tag }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Content Body -->
+  <div class="p-6 flex flex-col flex-grow">
+    <div class="flex justify-between items-start mb-4 gap-2">
+      <div>
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-1 uppercase">{{ product.category }} • {{ product.subCategory }}</span>
+        <h2 class="font-headline-md text-xl text-primary group-hover:text-secondary transition-colors line-clamp-1 leading-snug">
+          {{ product.name }}
+        </h2>
+      </div>
+      <div class="text-right shrink-0">
+        <span class="font-headline-md text-headline-md text-primary">₹{{ product.price }}</span>
+        <span class="block font-label-caps text-[9px] text-outline uppercase">PER {{ product.unit }}</span>
+      </div>
+    </div>
+    
+    <p class="font-body-md text-on-surface-variant mb-6 line-clamp-2 text-sm">
+      {{ product.description }}
+    </p>
+    
+    <div class="dash-separator h-[1px] w-full mb-6 opacity-40 mt-auto"></div>
+    
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full" [class.bg-green-600]="product.available" [class.bg-red-600]="!product.available"></span>
+        <span class="font-label-caps text-[10px]" [class.text-green-600]="product.available" [class.text-red-600]="!product.available">
+          {{ product.available ? 'AVAILABLE IN STOCK' : 'OUT OF STOCK' }}
+        </span>
+      </div>
+      
+      <button class="flex items-center gap-2 bg-secondary text-white px-5 py-2.5 rounded-lg font-label-caps text-[11px] hover:bg-primary transition-all active:scale-95">
+        VIEW DETAILS <span class="material-symbols-outlined text-xs">visibility</span>
+      </button>
+    </div>
+  </div>
+</article>

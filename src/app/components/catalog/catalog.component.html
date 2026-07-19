@@ -1,0 +1,164 @@
+<div class="max-w-container-max-width mx-auto px-8 py-12 fade-in">
+  <div class="flex flex-col md:flex-row gap-gutter">
+    
+    <!-- Sidebar Filters -->
+    <aside class="w-full md:w-64 flex-shrink-0">
+      <div class="sticky top-24 space-y-10">
+        
+        <!-- Category Filter -->
+        <section>
+          <h3 class="font-headline-md text-headline-md text-primary mb-6">Categories</h3>
+          <ul class="space-y-4">
+            <li>
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input 
+                  type="radio" 
+                  name="category"
+                  [checked]="activeCategory === 'all'" 
+                  (change)="selectCategory('all')"
+                  class="w-5 h-5 rounded-full border-outline-variant text-secondary focus:ring-secondary"/>
+                <span class="font-body-md text-on-surface group-hover:text-secondary transition-colors" [class.text-secondary]="activeCategory === 'all'">All Products</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input 
+                  type="radio" 
+                  name="category"
+                  [checked]="activeCategory === 'sweets'" 
+                  (change)="selectCategory('sweets')"
+                  class="w-5 h-5 rounded-full border-outline-variant text-secondary focus:ring-secondary"/>
+                <span class="font-body-md text-on-surface group-hover:text-secondary transition-colors" [class.text-secondary]="activeCategory === 'sweets'">Traditional Sweets</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input 
+                  type="radio" 
+                  name="category"
+                  [checked]="activeCategory === 'snacks'" 
+                  (change)="selectCategory('snacks')"
+                  class="w-5 h-5 rounded-full border-outline-variant text-secondary focus:ring-secondary"/>
+                <span class="font-body-md text-on-surface group-hover:text-secondary transition-colors" [class.text-secondary]="activeCategory === 'snacks'">Premium Savories</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Price Range Slider -->
+        <section>
+          <h3 class="font-headline-md text-headline-md text-primary mb-6">Price Limit</h3>
+          <div class="px-2">
+            <input 
+              type="range" 
+              min="90" 
+              max="1000" 
+              step="10"
+              [(ngModel)]="maxPriceLimit"
+              class="w-full accent-secondary h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer"/>
+            <div class="flex justify-between mt-4 font-label-caps text-label-caps text-outline">
+              <span>₹90</span>
+              <span>₹{{ maxPriceLimit }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Promo Section -->
+        <section class="p-6 bg-tertiary-fixed/30 rounded-xl border border-tertiary-fixed">
+          <span class="font-label-caps text-label-caps text-on-tertiary-fixed-variant block mb-2">CURATED COLLECTION</span>
+          <h4 class="font-headline-md text-headline-md text-on-tertiary-fixed mb-4">The Festive Edit</h4>
+          <p class="text-sm font-body-md text-on-tertiary-fixed-variant mb-6 leading-relaxed">Discover our artisanal selections hand-picked for the celebration season.</p>
+          <button (click)="maxPriceLimit = 1000; selectCategory('all'); selectSubCategory('all')" class="w-full bg-secondary text-white font-label-caps text-label-caps py-3 rounded-lg hover:brightness-110 transition-all shadow-md">RESET ALL FILTERS</button>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Product Grid Area -->
+    <div class="flex-grow">
+      
+      <!-- Grid Controls & Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 border-b border-outline-variant pb-6 gap-4">
+        <div>
+          <h1 class="font-headline-xl text-headline-lg text-primary mb-2">Artisanal Catalog</h1>
+          <p class="font-body-lg text-on-surface-variant">Handcrafted with tradition and premium ingredients.</p>
+        </div>
+        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+          <span class="font-label-caps text-label-caps text-outline">SORT BY:</span>
+          <select 
+            [(ngModel)]="sortBy"
+            class="bg-transparent border-none font-label-caps text-label-caps text-primary focus:ring-0 cursor-pointer">
+            <option value="popularity">POPULARITY</option>
+            <option value="price-asc">PRICE: LOW TO HIGH</option>
+            <option value="price-desc">PRICE: HIGH TO LOW</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sub-category Filter Chips -->
+      <div class="flex flex-wrap gap-3 mb-8">
+        <button 
+          (click)="selectSubCategory('all')" 
+          [class.bg-secondary]="activeSubCategory === 'all'"
+          [class.text-white]="activeSubCategory === 'all'"
+          [class.bg-surface]="activeSubCategory !== 'all'"
+          class="px-4 py-2 rounded-full border border-outline-variant/30 text-xs font-bold font-label-caps shadow-sm hover:scale-105 transition-all">
+          ALL TYPES
+        </button>
+        <button 
+          (click)="selectSubCategory('packaged')" 
+          [class.bg-secondary]="activeSubCategory === 'packaged'"
+          [class.text-white]="activeSubCategory === 'packaged'"
+          [class.bg-surface]="activeSubCategory !== 'packaged'"
+          class="px-4 py-2 rounded-full border border-outline-variant/30 text-xs font-bold font-label-caps shadow-sm hover:scale-105 transition-all">
+          📦 PACKAGED
+        </button>
+        <button 
+          (click)="selectSubCategory('jarred')" 
+          [class.bg-secondary]="activeSubCategory === 'jarred'"
+          [class.text-white]="activeSubCategory === 'jarred'"
+          [class.bg-surface]="activeSubCategory !== 'jarred'"
+          class="px-4 py-2 rounded-full border border-outline-variant/30 text-xs font-bold font-label-caps shadow-sm hover:scale-105 transition-all">
+          🫙 JARRED
+        </button>
+        <button 
+          (click)="selectSubCategory('others')" 
+          [class.bg-secondary]="activeSubCategory === 'others'"
+          [class.text-white]="activeSubCategory === 'others'"
+          [class.bg-surface]="activeSubCategory !== 'others'"
+          class="px-4 py-2 rounded-full border border-outline-variant/30 text-xs font-bold font-label-caps shadow-sm hover:scale-105 transition-all">
+          🏷️ OTHERS
+        </button>
+      </div>
+
+      <!-- Dynamic Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter" *ngIf="getFilteredProducts().length > 0; else emptyState">
+        <div *ngFor="let product of getFilteredProducts()" class="grid-item-fade">
+          <app-product-card 
+            [product]="product" 
+            (viewDetail)="openProductDetails($event)">
+          </app-product-card>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <ng-template #emptyState>
+        <div class="text-center py-20 bg-surface rounded-xl border border-outline-variant/30 shadow-md max-w-lg mx-auto scale-in">
+          <span class="material-symbols-outlined text-6xl text-outline mb-6">bakery_dining</span>
+          <h2 class="font-headline-md text-primary text-2xl mb-4">No Products Match Filters</h2>
+          <p class="text-on-surface-variant font-body-md mb-8">Try adjusting your price range or selecting another category.</p>
+          <button (click)="maxPriceLimit = 1000; selectCategory('all'); selectSubCategory('all')" class="bg-secondary text-white px-8 py-3 rounded-lg font-label-caps text-label-caps hover:bg-primary transition-all">
+            RESET ALL FILTERS
+          </button>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<app-product-modal 
+  *ngIf="selectedProduct"
+  [product]="selectedProduct" 
+  (close)="closeProductDetails()">
+</app-product-modal>

@@ -1,0 +1,69 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-md" *ngIf="product" (click)="onClose()">
+  <div class="relative w-full max-w-4xl bg-surface rounded-2xl shadow-2xl border border-surface-container-high overflow-hidden scale-in max-h-[90vh] overflow-y-auto" (click)="onModalContentClick($event)">
+    <!-- Close Button -->
+    <button class="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-md hover:bg-primary-container/10 transition-colors border border-outline-variant/20" (click)="onClose()" aria-label="Close modal">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
+      <!-- Image Gallery Column -->
+      <div class="md:col-span-5 h-[300px] md:h-full min-h-[300px] overflow-hidden bg-surface-container-low relative">
+        <img [src]="product.image" [alt]="product.name" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Details Column -->
+      <div class="md:col-span-7 p-8 md:p-12 flex flex-col justify-between">
+        <div>
+          <div class="flex gap-2 mb-4">
+            <span class="bg-primary-container/10 text-primary font-label-caps text-[9px] px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">{{ product.category }}</span>
+            <span class="bg-surface-container-highest text-on-surface-variant font-label-caps text-[9px] px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">{{ product.subCategory }}</span>
+          </div>
+
+          <h2 class="font-headline-lg text-3xl text-primary mb-6 leading-tight">{{ product.name }}</h2>
+
+          <!-- Price Box -->
+          <div class="bg-surface-container-low border-l-4 border-secondary p-6 rounded-r-xl mb-6">
+            <span class="font-label-caps text-[10px] text-outline tracking-wider uppercase mb-1 block">PRICE DETAILS</span>
+            <div class="flex items-baseline text-primary">
+              <span class="font-headline-md text-lg text-primary mr-1">₹</span>
+              <span class="font-headline-md text-3xl">{{ product.price }}</span>
+              <span class="font-label-caps text-[11px] text-outline uppercase ml-2">/ PER {{ product.unit }}</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-6" *ngIf="product.description">
+            <span class="font-label-caps text-xs text-secondary tracking-widest block mb-2 uppercase">DESCRIPTION</span>
+            <p class="font-body-md text-on-surface-variant text-sm leading-relaxed">{{ product.description }}</p>
+          </div>
+
+          <!-- Tags -->
+          <div class="mb-8" *ngIf="product.tags && product.tags.length > 0">
+            <span class="font-label-caps text-xs text-secondary tracking-widest block mb-3 uppercase">PRODUCT HIGHLIGHTS</span>
+            <div class="flex flex-wrap gap-2">
+              <span *ngFor="let tag of product.tags" class="bg-surface border border-outline-variant/30 text-on-surface-variant font-body-md text-xs px-4 py-2 rounded-full shadow-sm">
+                {{ tag }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-separator h-[1px] w-full mb-8 opacity-40"></div>
+
+        <!-- WhatsApp Inquiry -->
+        <div>
+          <a [href]="'https://wa.me/911234567890?text=Hello!%20I%20am%20interested%20in%20buying%20' + product.name + '%20(' + product.price + '%20per%20' + product.unit + ').%20Is%20it%20available?'" 
+             target="_blank" 
+             class="flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-xl font-label-caps text-label-caps hover:bg-[#20ba5a] transition-all shadow-md active:scale-95 w-full">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436.002 9.858-4.419 9.86-9.86.001-2.636-1.026-5.112-2.89-6.98-1.866-1.867-4.347-2.895-6.985-2.896-5.44 0-9.863 4.419-9.865 9.862-.001 1.734.461 3.426 1.339 4.925l-.995 3.638 3.716-.975zm11.368-7.746c-.29-.145-1.716-.848-1.982-.944-.265-.096-.458-.145-.65.145-.193.29-.747.944-.916 1.137-.168.193-.337.217-.627.072-1.36-.682-2.26-1.127-3.167-2.684-.239-.414.239-.384.685-1.277.078-.155.039-.29-.02-.435-.059-.145-.458-1.104-.627-1.51-.165-.396-.337-.343-.458-.349-.12-.006-.26-.008-.4-.008s-.372.053-.566.265c-.193.212-.735.719-.735 1.754s.753 2.036.859 2.181c.106.145 1.482 2.263 3.59 3.172 1.503.65 2.128.796 2.884.683.473-.07 1.716-.701 1.958-1.378.24-.678.24-1.258.168-1.378-.072-.12-.265-.217-.554-.362z"/>
+            </svg>
+            Inquire via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

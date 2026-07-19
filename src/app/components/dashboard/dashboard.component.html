@@ -1,0 +1,168 @@
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img alt="Traditional Sweets background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjXunfee-euVMRGjxnU_O2TZv2nSpsX4KvyMBk7-ewph38UNaUuUlcPWqFSYryHGvfGWRbiZKs401i7MFux28Wlk_XGBjSk9gnQYoun8nJZfggf10DlT8u7RyWoZgyFvbPRBwvSjdIeN0Zi_gDPtW9h9x-RXhQdTe913KvBYT59Oo2vG1rN-E2u6EmRhm1Fq0ovSV-ouXMO5bHTJ7e2x2C9FMMYIT3YWQEiIfYnBLLq6otBOcwAB49cckJjDZFzI_o2A"/>
+    <div class="absolute inset-0 hero-gradient"></div>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
+    <div class="mb-6 inline-block bg-secondary px-6 py-2 rounded-full border border-secondary-container shadow-lg">
+      <span class="font-label-caps text-label-caps text-white tracking-[0.2em]">EST. 2026</span>
+    </div>
+    <h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-surface-container-lowest mb-6">
+      Handcrafted Traditional Delights
+    </h1>
+    <p class="font-body-lg text-body-lg text-surface-container-high max-w-2xl mb-10 opacity-90 leading-relaxed">
+      Experience the timeless recipes of artisans. Our sweets and premium savories are prepared fresh daily using heritage techniques passed through generations.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4">
+      <button routerLink="/catalog" class="bg-secondary-container text-on-secondary-container px-10 py-5 rounded-full font-label-caps text-label-caps hover:scale-105 transition-transform shadow-xl flex items-center gap-3">
+        EXPLORE OUR CATALOG
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+      <button routerLink="/catalog" class="border border-surface-container-low text-surface-container-low px-10 py-5 rounded-full font-label-caps text-label-caps hover:bg-surface-container-low/10 transition-colors">
+        OUR STORY
+      </button>
+    </div>
+  </div>
+  <!-- Floating Decorative Elements -->
+  <div class="absolute top-20 left-10 md:left-20 opacity-20 hidden lg:block animate-bounce" style="animation-duration: 3s">
+    <span class="material-symbols-outlined text-surface-container-highest text-6xl" data-icon="cookie">cookie</span>
+  </div>
+  <div class="absolute bottom-20 right-10 md:right-20 opacity-20 hidden lg:block animate-pulse" style="animation-duration: 4s">
+    <span class="material-symbols-outlined text-surface-container-highest text-6xl" data-icon="bakery_dining">bakery_dining</span>
+  </div>
+</section>
+
+<!-- Featured Collections (Bento Style) -->
+<section class="py-section-gap px-8 max-w-container-max-width mx-auto">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+    <div>
+      <p class="font-label-caps text-label-caps text-secondary mb-2">CURATED SELECTIONS</p>
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Featured Collections</h2>
+    </div>
+    <button routerLink="/catalog" class="text-primary font-label-caps text-label-caps flex items-center gap-2 group">
+      VIEW ALL CATEGORIES <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">east</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+    <!-- Sweets Card -->
+    <div routerLink="/catalog" class="md:col-span-7 group cursor-pointer overflow-hidden rounded-xl relative aspect-[16/9] soft-elevation">
+      <div class="absolute inset-0 bg-primary/40 group-hover:bg-primary/20 transition-colors z-10"></div>
+      <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Premium Heritage Sweets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCurnClEryqpvqdoDXk3EG12kfDB85FC5G5mh4ryGGEmryYY4nqYTgtWCoZjRqNezS3fjrhfd8OnOSx1IgQO8GEnJsUlFQBZoqOCpgobQAzxS0CsXdRD5VhFt1cc1yIR-8zuYV0kETDQAGZt5LUU1w6wv1k62RZd6v460nfVpV1PSVjaGoLKFpKFlucSofOcaeH7NQoNVkpsvR_yM5_Tr4MShwy8HiemOIgxzjdecEk1BfjhwdrL1vI"/>
+      <div class="absolute bottom-0 left-0 p-8 z-20 w-full bg-gradient-to-t from-primary/80 to-transparent">
+        <span class="bg-secondary text-white px-3 py-1 rounded text-xs font-bold font-label-caps mb-3 inline-block">PREMIUM SELECTION</span>
+        <h3 class="font-headline-md text-surface text-3xl mb-2">Heritage Sweets</h3>
+        <p class="text-surface-container-low font-body-md max-w-md">Indulge in time-honored desserts crafted with organic honey and seasonal fruits.</p>
+      </div>
+    </div>
+    <!-- Savories Card -->
+    <div routerLink="/catalog" class="md:col-span-5 group cursor-pointer overflow-hidden rounded-xl relative aspect-square md:aspect-auto soft-elevation">
+      <div class="absolute inset-0 bg-secondary/40 group-hover:bg-secondary/20 transition-colors z-10"></div>
+      <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Artisanal Savories" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFxHnT6HcthcfA3Wo-WbhHeaD3EiZ7cBlOCY8WKyvZp6wtQptnajUV9GBGikGAgWpcljEQ8CuaQYZO_me2Q6IZ0Vc912hB3XX6MOPQ8tl0XMT28O6EiMMPWYQa6zqqYDxshCfv4KJZDzOEmxSxDlQw1nOjXx2mblPzy1R2rfGZo9UjReD5G45iSIn5tkK1Y-tE4OnOwm9qEgtv-cnex_SrMzH38drZyHhSMLMz_Jq_ZcvXFH2BbyVZ"/>
+      <div class="absolute bottom-0 left-0 p-8 z-20 w-full bg-gradient-to-t from-secondary/80 to-transparent">
+        <h3 class="font-headline-md text-surface text-3xl mb-2">Artisanal Savories</h3>
+        <p class="text-surface-container-low font-body-md">Salty, crunchy, and perfectly seasoned bits to elevate your snack hour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Popi (Quality & Tradition) -->
+<section class="bg-surface-container-low py-section-gap relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none">
+    <svg class="w-full h-full" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44.7,-76.4C58.3,-69.2,70.1,-58.5,78.2,-45.3C86.3,-32.1,90.7,-16,89.5,-0.7C88.2,14.6,81.4,29.3,72.4,42.4C63.4,55.5,52.2,67,38.9,74.5C25.6,82,10.2,85.5,-5.5,82.3C-21.2,79.1,-37.2,69.2,-50.2,56.7C-63.2,44.2,-73.2,29.1,-78.6,12.5C-84,-4.1,-84.8,-22.2,-78,-37.7C-71.2,-53.2,-56.8,-66.1,-41.4,-72.5C-26,-78.9,-9.6,-78.8,3.9,-85.5C17.4,-92.2,31.1,-83.6,44.7,-76.4Z" fill="#2B0002" transform="translate(100 100)"></path>
+    </svg>
+  </div>
+  <div class="px-8 max-w-container-max-width mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">The Essence of Tradition</h2>
+      <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+      <p class="font-body-lg text-on-surface-variant italic">"We believe that true flavor is born in patience and the quality of raw ingredients."</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="text-center p-8 bg-surface rounded-xl soft-elevation">
+        <div class="w-16 h-16 bg-primary-container/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-primary text-3xl" data-icon="workspace_premium">workspace_premium</span>
+        </div>
+        <h4 class="font-headline-md text-primary mb-4">Master Craft</h4>
+        <p class="text-on-surface-variant">Each batch is personally overseen by our master confectioners to ensure consistency and perfection.</p>
+      </div>
+      <div class="text-center p-8 bg-surface rounded-xl soft-elevation">
+        <div class="w-16 h-16 bg-secondary-container/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-secondary text-3xl" data-icon="eco">eco</span>
+        </div>
+        <h4 class="font-headline-md text-primary mb-4">Pure Ingredients</h4>
+        <p class="text-on-surface-variant">We source directly from local farms, using no artificial preservatives or synthetic flavors.</p>
+      </div>
+      <div class="text-center p-8 bg-surface rounded-xl soft-elevation">
+        <div class="w-16 h-16 bg-tertiary-fixed-dim/20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-on-tertiary-fixed-variant text-3xl" data-icon="history_edu">history_edu</span>
+        </div>
+        <h4 class="font-headline-md text-primary mb-4">Family Legacy</h4>
+        <p class="text-on-surface-variant">Our recipes have traveled through four generations, maintaining their original soul and character.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Favorites Grid -->
+<section class="py-section-gap px-8 max-w-container-max-width mx-auto">
+  <div class="text-center mb-16">
+    <p class="font-label-caps text-label-caps text-secondary mb-2 tracking-widest uppercase">Loved by many</p>
+    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Customer Favorites</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <!-- Dynamic Product Loop -->
+    <div *ngFor="let product of favorites" routerLink="/catalog" class="group bg-surface border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+      <div class="relative aspect-[4/5] overflow-hidden">
+        <span class="absolute top-4 left-4 z-20 bg-primary text-white font-label-caps text-[10px] px-2 py-1 rounded-full shadow-md uppercase">
+          {{ product.tags?.[0] || 'Traditional' }}
+        </span>
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" [src]="product.image" [alt]="product.name"/>
+        <button class="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-primary p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0">
+          <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+        </button>
+      </div>
+      <div class="p-card-padding">
+        <div class="dashed-divider h-px w-full mb-4"></div>
+        <h5 class="font-headline-md text-primary text-lg mb-1">{{ product.name }}</h5>
+        <p class="text-secondary font-bold mb-4">₹{{ product.price }}</p>
+        <div class="flex items-center gap-1 text-tertiary-container">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="text-xs text-on-surface-variant ml-1 font-label-caps">(4.9)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-16 text-center">
+    <button routerLink="/catalog" class="border-2 border-primary text-primary px-12 py-4 rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">
+      VIEW FULL CATALOG
+    </button>
+  </div>
+</section>
+
+<!-- Newsletter / Community Section -->
+<section class="mb-section-gap px-8 max-w-container-max-width mx-auto">
+  <div class="bg-primary text-surface rounded-3xl p-12 md:p-20 relative overflow-hidden flex flex-col md:flex-row items-center gap-12">
+    <div class="relative z-10 md:w-3/5 text-center md:text-left">
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6">Join Our Heritage Kitchen</h2>
+      <p class="font-body-lg text-surface-container-high mb-10 opacity-80">Subscribe to receive exclusive offers, early access to new collections, and stories from our kitchen artisans.</p>
+      <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto md:mx-0" (submit)="$event.preventDefault()">
+        <input class="flex-grow bg-surface/10 border border-surface/20 rounded-full px-6 py-4 text-surface placeholder:text-surface/50 focus:outline-none focus:ring-2 focus:ring-secondary transition-all" placeholder="Email Address" type="email"/>
+        <button class="bg-secondary text-white px-8 py-4 rounded-full font-label-caps text-label-caps hover:bg-secondary-container transition-colors whitespace-nowrap" type="submit">
+          SIGN UP
+        </button>
+      </form>
+    </div>
+    <div class="md:w-2/5 flex justify-center">
+      <div class="w-64 h-64 border-4 border-dashed border-surface/20 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
+        <span class="material-symbols-outlined text-8xl text-secondary/30">restaurant_menu</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+/* Custom styles from templates */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hero-gradient {
+  background: linear-gradient(rgba(43, 0, 2, 0.85), rgba(43, 0, 2, 0.95));
+}
+
+.dashed-divider {
+  background-image: linear-gradient(to right, #d9c1bf 50%, transparent 50%);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+}
+
+.dash-separator {
+  background-image: linear-gradient(to right, #d9c1bf 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.soft-elevation {
+  box-shadow: 0 20px 40px -10px rgba(43, 0, 2, 0.06);
+}
+
+.text-shadow-warm {
+  text-shadow: 0 2px 4px rgba(43, 0, 2, 0.1);
+}
+
+/* Angular routing active navigation helpers */
+.nav-link-active {
+  color: var(--secondary) !important;
+  border-bottom: 2px solid var(--secondary);
+  font-weight: 700;
+}
